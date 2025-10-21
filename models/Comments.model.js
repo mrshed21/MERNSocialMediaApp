@@ -1,0 +1,23 @@
+import mongoose from "mongoose";
+
+const CommentSchema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+  post: { type: mongoose.Schema.Types.ObjectId, ref: "Post", required: true },
+  content: { 
+            type: String, 
+            createdAt: { 
+                type: Date, 
+                default: Date.now },
+            replies: [
+                { 
+                    user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+                    content: { type: String },
+                    createdAt: { type: Date, default: Date.now }
+                }],
+             },
+  replies: [{ type: mongoose.Schema.Types.ObjectId, ref: "Comment" }],
+});
+
+const CommentModel = mongoose.model("Comment", CommentSchema);
+
+export default CommentModel;
